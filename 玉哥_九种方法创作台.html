@@ -1,0 +1,256 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>玉哥 · 中国城市影像计划｜九种方法创作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#223934;background:#f7f4ea;font:15px/1.75 'Microsoft YaHei',sans-serif}header{background:#132f2d;color:#fff9e8}main,.head{max-width:1320px;padding:22px clamp(15px,4vw,64px);margin:auto}.head,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}small{color:#66756c;font-size:13px}header small{color:#ddccaa}h1,h2,h3{font-family:'Source Han Serif SC',SimSun,serif;line-height:1.35}h1{margin:6px 0;font-size:clamp(25px,3vw,42px)}h2{margin:4px 0 12px;font-size:26px}h3{font-size:20px;margin:13px 0 5px}p{margin:6px 0 13px}nav,.cols,.fields{display:grid;gap:9px}nav{grid-template-columns:repeat(9,1fr);margin:16px 0 24px}.cols{grid-template-columns:0.87fr 1.45fr;gap:30px}.cols>*{min-width:0}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #c7cec3;background:#fffdf7;padding:8px 10px;border-radius:5px;max-width:100%;min-width:0}button{cursor:pointer;font-weight:bold}nav button{padding:12px 3px}nav svg{display:block;width:67%;max-height:48px;margin:auto auto 6px;color:#aa522d}nav .on svg{color:#f7c681}button:hover,button.on,button.action{background:#174843;border-color:#174843;color:#fff7de}.fields{grid-template-columns:1fr 1fr}label{display:block;font-weight:bold;font-size:14px;margin:8px 0}input,select,textarea{font-weight:normal;width:100%}textarea{resize:vertical;min-height:72px}article{border-top:3px solid #c28458;padding-top:10px}.accent{color:#a34825;font-size:14px;font-weight:bold}ol{padding:0;list-style:none}li{border-top:1px solid #d6d9cc;display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0}li b{color:#a34825}li span{display:block}aside{padding:10px 15px;background:#ece8d9;border-left:3px solid #b25b33}#text{height:390px;padding:16px;font-size:15px;line-height:1.8}section{border-top:1px solid #bbbfb5;margin-top:24px;padding-top:18px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}a{color:#29605b}#msg{color:#aa4928}footer{font-size:13px;padding:20px 0}#motion{margin-top:8px} @media(max-width:920px){nav{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}nav button{padding:4px}nav svg{height:29px;margin-bottom:2px}}@media(max-width:480px){.fields{grid-template-columns:1fr}nav button{font-size:14px}}@media print{nav,.tools,header,footer,section{display:none}.cols{display:block}}
+</style><header><div class="head"><div><small>玉哥　/　中国城市影像计划　V1.2</small><h1>一座城，可以从哪里看起？</h1></div><small>九种方法　·　离线创作台<br>知识做加法，限制做减法，创造力做乘法。</small></div></header>
+<main><div class="row"><b>选一条最像这座城的线索</b><small>不确定时选“让 AI 比较”，也可另起一种方法。</small></div><nav id="buttons"></nav>
+<div class="cols"><div><h2>这次想拍什么</h2>
+<div class="fields"><label>城市全称<input id="city" placeholder="例　河南省郑州市" maxlength="64"></label><label>创作方向<select id="mode"></select></label></div>
+<label>想让观众记住的一件事<textarea id="memory" placeholder="可留空。先写一个能被看见或听见的细节。"></textarea></label>
+<label>已有画面、声音与禁用项<textarea id="assets" placeholder="可写文件名、素材路径、不能改动的实景和禁用内容。避免填写凭据。"></textarea></label>
+<div class="fields"><label>可选辅助方法<select id="extra"></select></label><label>画幅与平台<select id="format"><option>按实际用途决定</option><option>16:9 横屏</option><option>9:16 竖屏</option><option>横竖双版，单独取景</option></select></label></div>
+<label>自创方法或两种方法怎样交接<input id="custom" placeholder="例　锣面转成桥弧，敲声留在下一镜"></label>
+<small>新任务付费额度默认 0。这里只整理资料和生成口令，不会联网、上传或发起生成。离开前导出任务书。</small><div class="tools"><button class="action" id="jump">查看 AI 任务书 ↓</button><button id="demo">载入三门峡示例</button></div></div>
+<article><div class="accent" id="tag"></div><h2 id="question"></h2><p id="case"></p><aside id="idea"></aside><ol id="beats"></ol><p id="sound"></p><small id="check"></small></article></div>
+<section id="result"><div class="row"><h2>交给 AI 的任务书</h2><small>随上面输入自动更新，示例不代表素材已经核实。</small></div>
+<div class="tools"><button id="copy" class="action">复制任务书</button><button id="save">导出 Markdown</button><button id="csv">导出分镜工作表</button><span id="msg" role="status"></span></div><textarea id="text" readonly aria-label="任务书内容"></textarea></section>
+<footer>玉哥 · 系列创作方法与项目整编　/　<a href="10_九种方法与混用.md">九种方法总表</a>　<a href="本地选片台.html">本地选片台</a>　<a href="11_复盘到下一城.md">复盘与交接</a>　<a href="09_来源与检查工具.md">研究来源及许可</a></footer></main>
+<script>
+const D=[
+  {
+    "名称": "一弧见中国",
+    "观察点": "弧顶与两肩",
+    "问题": "换过几次尺度，还能认出同一道弯吗？",
+    "检索": "山脊侧光、桥拱正面、器口低角度、食物外缘",
+    "适合": "地形与手中之物",
+    "开篇": "山影顶端先亮｜弧顶露出，远处慢慢见光｜先交代尺度",
+    "建立": "从山脊切一双手捧起的钵｜亮边高度相近，手指给出尺寸｜从远到近",
+    "变化": "钵沿换成桌沿或舞台边｜第一声敲击先到，跟随接触位置｜从形状到生活",
+    "转折": "移到桥下，拱内有人或车经过｜视线穿过负空间，允许短暂脱弧｜让形状有用处",
+    "收束": "回到开场那道弯的另一侧｜揭示山脚下点灯的地方｜交代这条弧下是谁的家",
+    "选题": "选两张带完整轮廓的实景，标出弧顶和左右可见端点。给同弧贴边、沿弧站立、局部匹配各找一次机会。",
+    "首帧": "保留真实物体曲率与两肩透视。优先等比取景。以有证据的亮边或剪影承接，主体与天空留有呼吸。",
+    "动作": "机位稳定，只有光、手或水在已选轮廓旁移动。边缘的实体保持刚性。",
+    "声音": "高处一声短响，下一镜用材质较厚的声音回答。让宏观和微观有不同混响。",
+    "字幕": "文字落在弧顶外的空处，整句可跨连续近景。",
+    "验收": "用原速看眼睛是否跳动，再查弧顶、两侧和主要接触点。器口被拉扁时改用支撑物或局部形状。",
+    "搭配": "一声",
+    "衔接": "同一触点从弧顶交给鼓槌的落点。",
+    "文案": "弧线下，灯亮了。",
+    "案例": "三门峡 · 桌沿切到甘山秋色。V4.2 第 445 帧有实片证据。"
+  },
+  {
+    "名称": "一竖见中国",
+    "观察点": "轴心与方向",
+    "问题": "这道光通往哪里？",
+    "检索": "老街门缝、作坊垂线、茶汤水柱、河面倒光、窄巷深处",
+    "适合": "门、井、街和人流",
+    "开篇": "只看一线光｜让观众等它打开｜制造方向",
+    "建立": "门扇退开露出街巷｜原来的亮缝落到路的消失点｜解释纵深",
+    "变化": "俯看液体从壶口落进杯心｜竖线变成有温度的动作｜进入日常",
+    "转折": "路在分岔处偏开｜跟一个本地动作走，先把中轴让出去｜主动偏离",
+    "收束": "窗里的一盏灯投到水上｜由倒影重新找回竖线｜回应最初的光",
+    "选题": "寻找当地特有的门后景物和纵向动作。允许偏轴，写明观众视线怎样被带回。",
+    "首帧": "标明竖向载体两端和透视消失点，保持建筑竖线，给人流和光源留出空间。",
+    "动作": "让门缝渐开或水柱下落一次，画面其余结构固定。避免生成发光特效线。",
+    "声音": "把开门或拨闩的实声延续到巷子里，再由更远的回声接走。",
+    "字幕": "主字等到竖线稳定后再进。需要化成一笔时单独排字，校对完整字形。",
+    "验收": "用选区跟踪横坐标和宽度。亮招牌抢走检测时重选局部，按真实载体判断。",
+    "搭配": "一线",
+    "衔接": "水从竖直下落转成桌面横流，视线由竖变横。",
+    "文案": "推门，就到了。",
+    "案例": "宁夏参考片 · 门缝、茶水与银河。用于研究轴线如何换载体。"
+  },
+  {
+    "名称": "一圆见中国",
+    "观察点": "圆心与开合",
+    "问题": "隔着一个圆，能看到多大的世界？",
+    "检索": "城门门洞、井口俯拍、作坊转轮、瓷盘釉面、月影倒映",
+    "适合": "环形空间与器物",
+    "开篇": "先给一圈暗边和中央一点亮｜只揭示圆内的局部｜先问圆里是什么",
+    "建立": "同中心切到当地工具正面｜外圈不动，内圈转动｜揭示尺度",
+    "变化": "手从边缘打破完整圆形｜触点落在圆周｜让人介入",
+    "转折": "从器皿的圆切到遮挡后的圆形空间｜只让圆心附近保持稳定｜大幅扩大尺度",
+    "收束": "回看第一个圆框，框中出现此前的地方｜内外空间同现｜解答开头",
+    "选题": "找一组相同圆心、相反空间关系的实体。至少一镜要让观众透过圆看见别的东西。",
+    "首帧": "保留圆环内外景物关系、真实厚度和透视椭圆。标出中心与可见半径，圆周不截掉关键文化信息。",
+    "动作": "只转动真实的可动部件，控制轴心、辐条数和遮挡。需要精确运动时用三维或实拍。",
+    "声音": "同一回转声由近变远，在破圆处短停，末镜收回余音。",
+    "字幕": "圆心若承担叙事就不要压字，文字放在环外的安静区域。",
+    "验收": "同时检查圆心、可见直径、椭圆倾角和旋向。环内没有信息时换有景深的实拍。",
+    "搭配": "一弧",
+    "衔接": "一只手遮住半圆，未遮住的上缘交给远山。",
+    "文案": "一圈走完，正好回家。",
+    "案例": "候选 · 从制陶转盘的轴心看出去，再从当地真实门洞看进来。核查是否确有相应工艺与空间。"
+  },
+  {
+    "名称": "一线见中国",
+    "观察点": "路径与去向",
+    "问题": "跟着这一条线，谁会与谁相遇？",
+    "检索": "河岸走向、铁路交汇、绣线穿针、山路弯道、城市通勤",
+    "适合": "河谷、交通与连接",
+    "开篇": "画面边缘有一根线进入｜交代它从哪里来｜提出路径",
+    "建立": "手把细线向前送｜视线从左下走到右上｜交给人",
+    "变化": "同方向换到河道或街路｜保留进出画面的切线方向｜切换尺度",
+    "转折": "线在路口分成几支｜跟住一支，点出具体去处｜做出选择",
+    "收束": "在一双手、一张桌或一个站台止住｜再看先前的方向，此刻已有目的地｜抵达",
+    "选题": "找一条能说清起点终点的本地路径。跨空间类比和真实路线分别标注，未经验证不宣称相通。",
+    "首帧": "标注入画点、出画点、转折和主方向。保留真实道路与水系，避免凭空拓宽、拼接地标。",
+    "动作": "只让一个对象沿真实路径前进，固定路网和岸边。不要用发光描线代替行动。",
+    "声音": "让脚步、轮声或流水从前一镜带入，抵达时听到目的地的环境声。",
+    "字幕": "沿途地点可另附地图。画内每次只让一个停靠点承担文字。",
+    "验收": "检查两镜方向和出口落点。方向反转要有转身或中性正面镜头解释，不镜像牌匾。",
+    "搭配": "一物",
+    "衔接": "路的尽头是一件被交到对方手里的东西。",
+    "文案": "这一程，送到谁手里？",
+    "案例": "候选 · 从集市一卷打包绳到送货路线，最后停在签收的手。路线须经当事人或地图证实。"
+  },
+  {
+    "名称": "一色见中国",
+    "观察点": "色彩与材质",
+    "问题": "同一种颜色，摸起来有多少种不同的感觉？",
+    "检索": "当地土色、染坊湿布、食物表皮、旧建筑釉色、夜间暖窗",
+    "适合": "材料、季节与光",
+    "开篇": "先给一小块真实主色｜让观众认出一种材质｜留下色彩线索",
+    "建立": "切入不同光泽的同色实物｜由哑光到反射｜反转触感",
+    "变化": "在一处生活动作里让主色铺开｜揭示色从哪里来｜扩大情绪",
+    "转折": "短暂切入中性或互补色｜同一声音仍在｜让眼睛休息",
+    "收束": "退至城市远景，主色只留一处｜远处能重新认出最初的小色块｜收回色彩",
+    "选题": "从实物和在地光源中提取色彩来源。找同色不同触感的组合，保留一个跳出主色的时刻。",
+    "首帧": "标注主色色源与中性色参照。保留真实肤色、文物釉色和食物成熟度，避免全画面统一染色。",
+    "动作": "只改变真实反射或局部照明。相机白平衡稳定，物体自身颜色不漂。",
+    "声音": "给主色一个能再现的短音型。互补色出现时换音色，旋律保留。",
+    "字幕": "用中性色字测试明暗对比，别让字幕和主题颜色混成一片。",
+    "验收": "用示波器和同一材质的中性参照比较。关掉调色，关系也应能看出。错误颜色先回到原始参考。",
+    "搭配": "一声",
+    "衔接": "颜色暂时退场，声音继续，下一镜再把颜色带回来。",
+    "文案": "天快黑了，那抹颜色还在。",
+    "案例": "候选 · 找同一城土墙、果皮和傍晚窗灯的暖色变化。先查季节与色源。"
+  },
+  {
+    "名称": "一声见中国",
+    "观察点": "音色与声源",
+    "问题": "闭上眼睛，能从哪一声认出这里？",
+    "检索": "本地手艺敲击、方言叫卖、桥下回声、老店开门、生活节拍",
+    "适合": "声音有辨识度的日常",
+    "开篇": "先听到一个没有解释的短声｜给声源附近的空景｜让观众猜",
+    "建立": "手与工具刚好相触｜让第一处接触落在响声上｜揭开声源",
+    "变化": "同节奏交给另一件材料｜保留间隔，换音色与距离｜把声音连成短句",
+    "转折": "动作还在，配乐突然抽走｜留一处现场呼吸｜反转强弱",
+    "收束": "远处再传来开头那一声｜拉开景别，看到声音属于谁的生活｜回到地方",
+    "选题": "先找可用的本地同步声，记录具体地点、采集者和许可。每一声设计近景的声源、远景的余响。",
+    "首帧": "明确发声的真实接触点和动作方向，保留声源周围空间，不添加无法解释的道具。",
+    "动作": "依次保留预备、接触、回弹和停止，拍摄声画同步依据。不要让发声点穿模或无故变形。",
+    "声音": "保留独立同期声、环境、音乐和混音。用原声排节奏，检查单声道和手机外放。涉及人声先核权限。",
+    "字幕": "尽量让声音先辨识，必要时添加准确的无障碍声音字幕。方言须核实发音与用字。",
+    "验收": "只听能否复述动机，静音仍能否看出动作。瞬态峰和鼓点分开，无法试听标注待听。",
+    "搭配": "一瞬",
+    "衔接": "把声音留给下一镜才发生的接触，做一次预告。",
+    "文案": "听，是这座城醒了。",
+    "案例": "候选 · 一声只在这里听得到的报时或叫卖，跟着它走进街巷。先取得可用录音。"
+  },
+  {
+    "名称": "一笔见中国",
+    "观察点": "笔势与落点",
+    "问题": "如果用一笔写这座城，在哪里停笔？",
+    "检索": "本地碑帖合法拓片、匠人走刀、书写起收笔、水墨浓淡、河滩纹理",
+    "适合": "书写与工艺",
+    "开篇": "从尚未落下的笔尖开始｜空白预留行进方向｜蓄势",
+    "建立": "用工具真实接触的瞬间起笔｜出现第一条可见痕迹｜落笔",
+    "变化": "沿笔势切到地形或工艺纹理｜保留粗细与轻重变化｜行笔",
+    "转折": "在折角停顿，换成另一种材质｜让真实转折承担顿笔｜留白",
+    "收束": "拉开距离让观众看清写下的字或物｜回到起笔时的空白｜收笔",
+    "选题": "先找有使用权且笔顺准确的字形或手艺轨迹。选一个地方名称中的字，验证它和景物的形态是否真的有关。",
+    "首帧": "明确落笔、运笔、收笔三处位置，保留纸张纤维与真实刻痕。文字用核验过的实拍或字形文件。",
+    "动作": "笔锋接触后才留下痕迹，路径依照真实笔顺或刀法。复杂遮挡用实拍、矢量蒙版或三维。",
+    "声音": "提笔时保留空气，落笔时加入摩擦，转折处节拍略停，避免整片连续挥笔声。",
+    "字幕": "字形经人工或可靠原件逐笔比对，题款和署名另层保留。",
+    "验收": "核笔顺、收笔位置和字形许可。只剩炫技描边时换真实工序。",
+    "搭配": "一线",
+    "衔接": "笔尖离纸后，让同方向的道路接过下一段路径。",
+    "文案": "最后一笔，落在这里。",
+    "案例": "候选 · 把本地匠人的一次拖刀，与一条沿河小路的弯折位置对应。切勿伪造题字。"
+  },
+  {
+    "名称": "一物见中国",
+    "观察点": "实物与时代",
+    "问题": "这一件东西，在不同人的手里意味着什么？",
+    "检索": "馆藏器形侧面、老物件痕迹、原料产地、当代使用、工序细节",
+    "适合": "物产、馆藏与生活史",
+    "开篇": "先见一处磨损或纹饰｜藏住全貌，交代质地｜引出物件",
+    "建立": "用已核实的全貌交代名称｜保留比例和真实使用空间｜辨清身份",
+    "变化": "换到原料或制作者的手｜用痕迹或动作接力｜解释来处",
+    "转折": "来到当代生活里的另一件呼应物｜保留一个能对上的细节｜跨越时间",
+    "收束": "再次见到最初的痕迹｜此时观众知道它为何留下｜回到记忆",
+    "选题": "区分同一件实物的流转和两个相似物的联想。用馆藏编号、来源页或实物照片核对，不把可能性写成历史。",
+    "首帧": "把主物的轮廓、尺度、纹样、磨损和光向列为连续性参照。主体完整，避免强行压到母线上。",
+    "动作": "只动允许操作的部件。文物镜头可用环境微光，不虚构触摸、搬动或现场使用。",
+    "声音": "用材料的真实响声做记忆点。没有证据的古代声响若属拟音要记为创作。",
+    "字幕": "真名与年代可独立停留。区分真品、复制品和艺术演绎。",
+    "验收": "逐次核对器物细节和地域依据。形似不能推断工艺传承或直接因果。",
+    "搭配": "一色",
+    "衔接": "同一抹颜色从器物纹饰接到当下的生活。",
+    "文案": "它留住了谁的手温？",
+    "案例": "三门峡 · 天鹅与玉鹅。V4.2 第 102 帧有实片证据，两者以姿态相接。"
+  },
+  {
+    "名称": "一瞬见中国",
+    "观察点": "动作与时间",
+    "问题": "在动作完成前切走，下一镜能接住它吗？",
+    "检索": "抬手蓄势、手艺接触、交接物件、鸟翼起落、开市瞬间",
+    "适合": "有明确前因后果的动作",
+    "开篇": "动作将要发生｜给重心和运动方向｜蓄力",
+    "建立": "在最接近接触时切出｜让观众期待下一帧｜悬停",
+    "变化": "另一地点以同方向动作接住｜完成一个确定的落点｜兑现",
+    "转折": "连续动作突然换成安静的结果｜保留动作留下的痕迹｜让情绪落地",
+    "收束": "开头动作再现，这次看清做事的人或地方｜露出整体的目的｜给动作意义",
+    "选题": "列出可以跨景别接力的本地动作，写出发生前、接触、结果和真实时间关系。优先动作清晰的素材。",
+    "首帧": "将手、工具、方向与接触面同时交代清楚。确保画面前后有可剪余量，避免肢体与道具粘连。",
+    "动作": "动作只执行一次，保持重心、力度、遮挡、接触及反作用可信。快动作优先高帧率实拍。",
+    "声音": "画面可以提前出现，把强音落在接触帧。余韵留在下一景，避免每一刀都叠音效。",
+    "字幕": "最快动作段先让人看懂动作，结果停稳再给一句话。",
+    "验收": "检查前后关节、物体位置、运动相位和原速重量感。出现重影就退回真实可用帧。",
+    "搭配": "一物",
+    "衔接": "让接住的那件东西成为下一段的主角。",
+    "文案": "只这一瞬，等了一年。",
+    "案例": "候选 · 作坊抬手，舞台落槌。用同方向和接触声交接，不虚构两地同时发生。"
+  }
+], $=s=>document.getElementById(s),ph=['开篇','建立','变化','转折','收束'];
+const paths=['M8 49 Q50 -12 92 49','M50 4V56 M33 30H67','M73 30 A23 23 0 1 1 27 30 A23 23 0 1 1 73 30 Z','M8 47 C24 -25 69 85 92 12','M20 45L40 15 M40 45L60 15 M60 45L80 15','M10 30H25L32 16L40 46L50 5L60 55L69 22L75 30H90','M18 48Q33 6 61 13 C84 15 49 37 80 46','M29 18H71L63 26Q81 50 50 52Q19 50 37 26Z M40 10H60','M15 30H63 M52 18L64 30L52 42 M80 7V53'];
+function opt(n,v,t){$(n).add(new Option(t,v))}
+opt('mode',-1,'让 AI 比较');opt('extra',-1,'不预设');
+D.forEach((m,i)=>{opt('mode',i,m.名称);opt('extra',i,m.名称);let b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 100 60" aria-hidden="true"><path d="'+paths[i]+'" fill="none" stroke="currentColor" stroke-width="'+(i===4?10:3)+'" stroke-linecap="round"/></svg>'+m.名称;b.onclick=()=>{$('mode').value=i;refresh()};$('buttons').append(b)});opt('mode',-2,'另创方法');
+const fields=['city','memory','assets','mode','extra','format','custom'];let rows=[];
+function refresh(){
+ const val=k=>$(k).value.trim(),city=val('city')||'【请填城市全称】',i=+val('mode'),m=D[i],free=i===-2;
+ if(val('extra')===val('mode'))$('extra').value=-1;
+ for(let opt of $('extra').options)opt.disabled=+opt.value===i&&i>=0;
+ const aux=D[+val('extra')],title=m?m.名称:free?'自创方法':'自由选型',user=val('custom');
+ const txt=(k,s)=>$(k).textContent=s;txt('msg','');
+ Array.from($('buttons').children).forEach((b,k)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-pressed',i===k)});
+ txt('tag',title+'　/　'+(m?m.观察点:'从真实线索出发'));
+ txt('question',m?m.问题:free?'还有哪种当地人一看就懂的规律？':'哪一组关系，换一座城就不成立？');
+ txt('case',m?m.案例:'先从亲历的动作、地点与声音出发。下面的叙事功能可合并、拆分或调整。');
+ const relation=aux?'辅助方向用'+aux.名称+'。'+(user||((m&&m.搭配+'见中国'===aux.名称)?m.衔接:'找一件两种方法都能落在上面的真实物体，指出转折帧。')):user||(m?'一种可选变化　'+m.衔接:'允许从声音、文字或人物关系开始。');
+ txt('idea',relation);
+ const neutral=['寻找看得见的谜面｜留下一个具体问题｜建立期待','拿出本地证据｜近看材料或动作｜确认地方','换一个景别或时代｜保留可追踪的细节｜增加意义','改变一次原有规律｜让当地动作带出新的信息｜制造意外','回到首镜线索｜补上一个重要事实｜回答开头'];
+ rows=ph.map((k,j)=>[k,...(m?m[k]:neutral[j]).split('｜')]);
+ $('beats').replaceChildren(...rows.map(r=>{let l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span'),t=document.createElement('small');b.textContent=r[0];s.textContent=r[1];t.textContent=r[2]+'　/　'+r[3];s.append(document.createElement('br'),t);l.append(b,s);return l}));
+ const sound=m?m.声音:'先找到可授权的本地声音与音乐记忆点，听到真实片段后再决定速度。';const check=m?m.验收:'记录在地证据、观众第一眼、主动破例及失败后的替代选择。';
+ txt('sound','声音　'+sound);txt('check','核对　'+check);
+ let options=D.map(x=>x.名称+'（'+x.观察点+'）').join('、');
+ let lines=['# 玉哥 · 中国城市影像计划｜'+city+'｜'+title,'署名玉哥。目标为原创完整城市短片。'+val('format')+'。已定稿影片仅作案例。新项目未单独授权前付费额度为 0，不上传未获准的素材，不发布。','希望观众记得　'+(val('memory')||'从实际资料里自主提炼一个当地细节。'),'已有材料与边界　'+(val('assets')||'先盘点可访问的实际文件，查重并核实来源、许可和撤镜记录。'),
+ '## 1　确定本城的独特关系',m?m.问题+' '+m.选题:(free?'围绕自创方法找三种在地载体，保留一个大胆的非几何备选。':'比较'+options+'与开放方向，提出三个差异明显的切入点。依据当地证据、画面和声音可获得性选定一个。'),relation,aux?'辅助方法的检查要点　'+aux.验收:'',
+ '## 2　资料与选图','先在本地选取，再从原作者、当地场馆或公开资料查缺。用“'+city+'＋具体县区＋对象＋角度＋季节”组合检索。候选词仅作引导　'+(m?m.检索:'实物、当地声音、人的动作、地点与时节')+'。比对原页、地点、用途、许可、是否允许上传和改编。候选按 A 直用、B 精修、C 参考、D 缺项记录。授权和审美分开。记录保留、撤下及原因，勿删除原件。',
+ '## 3　先听音乐，再排整片',sound,'给出音乐来源、许可、记忆点、强弱与停顿。按实际音频和画面确定片长、剪点、接触帧、余音和字幕时间。未实际听过就标待听。用选图先排完整静态时间线，下面仅作思路，替换成有证据的当地内容，不限镜数。',...rows.map(r=>r.join('　/　')),
+ '## 4　逐镜制作','首帧口令　【核准的本地对象、地点、参照、角度、光源】。'+(m?m.首帧:'保持真实结构、材质和观察方向，挑出能连接下一镜的关键细节。')+' 保留真实题字，字层另存。','动态口令　从确认首帧开始。'+(m?m.动作:'完成一次可信动作，保留前后剪辑余量。')+' 照片已成立可直用。严禁伪造素材和执行结果。按镜头选择实拍、合成、三维或生成。付费前核价、余额、总授权和回执。',aux?'辅助段落　'+aux.动作:'',
+ '## 5　剪辑、文字与交付',m?m.字幕:'文字放在稳定留白处，确保手机上能读清。',check,'用真实数据对比两侧帧、连续播放、听审与手机预览。核对重复、实景误字、文化、字幕、动态、混音、解码与撤镜。每次调整记录原因。','先交完整成片，再交封面、无字版、可编辑工程与媒体、分轨、提示词、真实规格与成本、署名和发布文案、许可缺口与复盘。没有工具时列出已完成内容和下一工具可执行的具体交接。不要假报成片。'];
+ $('text').value=lines.filter(Boolean).join('\n\n')
+}
+fields.forEach(k=>$(k).oninput=refresh);
+$('jump').onclick=()=>$('result').scrollIntoView({behavior:'smooth'});
+$('demo').onclick=()=>{if(['city','memory','assets','custom'].some(k=>$(k).value.trim())&&!confirm('替换已填信息为三门峡示例？'))return;$('city').value='河南省三门峡市';$('memory').value='低头的白天鹅与虢国玉鹅在轮廓上相遇。';$('assets').value='仅作选型演示。V4.2 已定稿，不启动生产，不改动成片。';$('mode').value=7;$('extra').value=0;$('custom').value='以喙尖和颈弯过渡，保留玉鹅完整器形。';refresh()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value);$('msg').textContent='已复制'}catch{$('text').select();$('msg').textContent='请按 Ctrl+C 复制已选内容'}};
+function save(ext,data){let t=document.createElement('a');t.href=URL.createObjectURL(new Blob([data],{type:ext==='csv'?'text/csv;charset=utf-8':'text/markdown;charset=utf-8'}));t.download=($('city').value.trim().replace(/[^a-zA-Z0-9一-龥]/g,'')||'自选城市')+'_'+$('mode').selectedOptions[0].text+'_'+Date.now()+'.'+ext;t.click();setTimeout(()=>URL.revokeObjectURL(t.href),1500);$('msg').textContent='已请求导出，请查看下载目录。'}
+$('save').onclick=()=>save('md',$('text').value);
+$('csv').onclick=()=>{let m=D[+$('mode').value];let a=[['城市','方向','功能','候选画面，需核实','衔接','新增信息','实际地点与素材ID','许可','起帧','止帧不含','声音','结果'],...rows.map(r=>[$('city').value,$('mode').selectedOptions[0].text,...r,'','待核','','',m?m.声音:'待听','待核实'])];save('csv','\ufeff'+a.map(r=>r.map(v=>'"'+v.replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'))};refresh();
+</script></html>

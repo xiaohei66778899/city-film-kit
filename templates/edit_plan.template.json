@@ -1,0 +1,11 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audio": "混音/配乐.wav",
+  "shots": [
+    {"id": "01", "source": "调色镜头/shot01.mp4", "from_frame": 0, "to_frame": 36, "source_start_frame": 8},
+    {"id": "02", "source": "调色镜头/shot02.mp4", "from_frame": 36, "to_frame": 66, "source_start_frame": 20}
+  ],
+  "overlays": []
+}

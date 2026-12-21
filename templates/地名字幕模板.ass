@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+
+; 使用说明
+; 1. Fontname 必须是本机已安装的字体名，否则字幕会回退成方块。
+;    思源宋体 / Noto Serif SC 为 OFL 1.1，可商用。
+; 2. 每条 Dialogue 对应一个镜头的地名，起止时间按成片时间轴填写。
+; 3. 颜色是 ASS 的 &HAABBGGRR 顺序，透明度在前。
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Place,Noto Serif SC,30,&H00DFF0F9,&H00DFF0F9,&H800E131C,&HA0000000,0,0,0,0,100,100,4,0,1,1.2,0,7,88,80,67,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.02,0:00:00.96,Place,,0,0,0,,{\fad(80,60)}地名一
+Dialogue: 0,0:00:00.98,0:00:02.03,Place,,0,0,0,,{\fad(80,60)}地名二
